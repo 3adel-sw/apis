@@ -1,13 +1,15 @@
-
+import { UserNameContext } from "../UserNameContext"
 
 
 const Home = () => {
   return (
     <>
-      <Header />
-        <div className="container w-full  text-center text-lg text-gray-700 p-4">
-               <Card/> 
-        </div>
+ 
+         <UserNameContext.Consumer>
+                    {(userName) => (
+                        <h1>My USerName IS HOME {userName}</h1>
+                    )}
+          </UserNameContext.Consumer>
         
     </>
   );
