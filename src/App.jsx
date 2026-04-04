@@ -1,17 +1,15 @@
 
-import { useEffect } from "react"
+import { useEffect ,useRef } from "react"
 
 const App = () => {
-  useEffect(() => {
-  let listener = () => {
-    console.log("Hello")
-  };
-    document.addEventListener("click", listener)
-    return () => {
-      document.removeEventListener("click", listener)
+  const shouldLog = useRef(true)
+  useEffect(() => { 
+    if(shouldLog.current){
+      shouldLog.current = false
+      console.log("Hello World")
     }
   }, [])
-  
+
   return (
     <div className=" w-full h-screen">
       
