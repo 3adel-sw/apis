@@ -1,13 +1,13 @@
+import { useContext } from "react"
 import { UserNameContext } from "../UserNameContext"
 
 const Last = () => {
+    const {userName} = useContext(UserNameContext)  
   return (
     <div>
-        <UserNameContext.Consumer>
-            {(userName) => (
-                <h1>My USerName IS {userName}</h1>
-            )}
-        </UserNameContext.Consumer>
+     
+            <h1>My USerName IS LAST {userName}</h1>
+     
     </div>
   )
 }
